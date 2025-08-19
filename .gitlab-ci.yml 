@@ -25,6 +25,6 @@ deploy:
   stage: deploy
   script:
     - docker stop $CONTAINER_NAME || true
-    - docker rm $CONTAINER_NAME || true
+    - docker rm -f $CONTAINER_NAME || true
     - docker run -d --name $CONTAINER_NAME -p 8080:3002 $IMAGE_NAME
     - docker ps -a
