@@ -1,30 +1,25 @@
-image: docker:latest
-
-services:
-  - docker:dind
-
-variables:
-  DOCKER_DRIVER: overlay2
-  IMAGE_NAME: userversetable
-  CONTAINER_NAME: userversetable-container
-
 stages:
   - build
   - deploy
 
-before_script:
-  - docker info
+variables:
+  IMAGE_NAME: userversetable
+  IMAGE_TAG: registry.gitlab.com/$CI_PROJECT_PATH/$IMAGE_NAME
+  CONTAINER_NAME: userversetable-container
 
+# 🔨 Build and Push Docker Image
 build:
   stage: build
   script:
-    - docker build -t $IMAGE_NAME .
-    - docker images
+    - docker build -t $IMAGE_TAG .
+    - echo "$CI_JOB_TOKEN" | docker login -u gitlab-ci-token --password-stdin registry.gitlab.com
+    - docker push $IMAGE_TAG
 
+# 🚀 Deploy Container
 deploy:
   stage: deploy
   script:
     - docker stop $CONTAINER_NAME || true
     - docker rm $CONTAINER_NAME || true
-    - docker run -d --name $CONTAINER_NAME -p 8080:3002 $IMAGE_NAME
-    - docker ps -a
+    - docker pull $IMAGE_TAG
+    - docker run -d --name $CONTAINER_NAME -p 8080:3002 $IMAGE_TAG
