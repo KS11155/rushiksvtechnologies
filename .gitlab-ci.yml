@@ -14,6 +14,9 @@ build:
     - docker build -t $IMAGE_TAG .
     - echo "$CI_JOB_TOKEN" | docker login -u gitlab-ci-token --password-stdin registry.gitlab.com
     - docker push $IMAGE_TAG
+  tags:
+    - ec2
+    - server
 
 # 🚀 Deploy Container
 deploy:
@@ -23,3 +26,6 @@ deploy:
     - docker rm $CONTAINER_NAME || true
     - docker pull $IMAGE_TAG
     - docker run -d --name $CONTAINER_NAME -p 8080:3002 $IMAGE_TAG
+  tags:
+    - ec2
+    - server
