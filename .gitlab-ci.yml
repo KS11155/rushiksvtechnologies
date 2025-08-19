@@ -4,6 +4,7 @@ stages:
 
 variables:
   IMAGE_NAME: userversetable
+  #IMAGE_TAG: registry.gitlab.com/$CI_PROJECT_PATH/$IMAGE_NAME
   IMAGE_TAG: registry.gitlab.com/$CI_PROJECT_PATH/$IMAGE_NAME
   CONTAINER_NAME: userversetable-container
 
