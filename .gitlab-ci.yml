@@ -12,7 +12,9 @@ build:
   stage: build
   script:
     - docker build -t $IMAGE_TAG .
-    - echo "$CI_JOB_TOKEN" | docker login -u gitlab-ci-token --password-stdin registry.gitlab.com
+    #- echo "$CI_JOB_TOKEN" | docker login -u gitlab-ci-token --password-stdin registry.gitlab.com
+    - echo "$DOCKER_AUTH_TOKEN" | docker login -u ksivaiah --password-stdin registry.gitlab.com
+    - docker pull registry.gitlab.com/ksivaiah/userverse-project/userversetable:latest
     - docker push $IMAGE_TAG
   tags:
     - ec2
