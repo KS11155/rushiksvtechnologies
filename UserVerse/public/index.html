@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>UserVerse</title>
+</head>
+<body>
+  <h1>Welcome to Siva DevOps Blog</h1>
+
+  <form action="/add-user" method="POST">
+    <input name="username" placeholder="Username" required />
+    <input name="email" placeholder="Email" required />
+    <button type="submit">Add User</button>
+  </form>
+
+  <h2>Latest 5 Users</h2>
+  <ul id="user-list"></ul>
+
+  <script>
+    function loadUsers() {
+      fetch('/users')
+        .then(res => res.json())
+        .then(data => {
+          const latestUsers = data.slice(-10).reverse();
+          const list = document.getElementById('user-list');
+          list.innerHTML = '';
+
+          latestUsers.forEach(user => {
+            const item = document.createElement('li');
+            item.textContent = `${user.username} (${user.email})`;
+            list.appendChild(item);
+          });
+        });
+    }
+
+    loadUsers(); // Initial load
+    setInterval(loadUsers, 5000); // Refresh every 5 seconds
+  </script>
+</body>
+</html>

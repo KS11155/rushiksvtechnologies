@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>UserVerse</title>
+</head>
+<body>
+  <h1>Welcome to UserVerse 🚀</h1>
+
+  <form method="POST" action="/add-user">
+    <input name="username" placeholder="Username" required />
+    <input name="email" placeholder="Email" required />
+    <button type="submit">Add User</button>
+  </form>
+
+  <h2>Registered Users</h2>
+  <ul>
+    {{userList}}
+  </ul>
+</body>
+</html>
