@@ -4,20 +4,20 @@ stages:
 
 variables:
   IMAGE_NAME: userversetable
-  DOCKERHUB_UNAME: kshiva091272133
-  #IMAGE_TAG: registry.gitlab.com/$CI_PROJECT_PATH/$IMAGE_NAME
+  IMAGE_VERSION: $CI_COMMIT_SHORT_SHA
   IMAGE_TAG: $DOCKERHUB_UNAME/$IMAGE_NAME
+  VERSIONED_TAG: $DOCKERHUB_UNAME/$IMAGE_NAME:$IMAGE_VERSION
+  LATEST_TAG: $DOCKERHUB_UNAME/$IMAGE_NAME:latest
   CONTAINER_NAME: userversetable-container
 
 # 🔨 Build and Push Docker Image
 build:
   stage: build
   script:
-    - docker build -t $IMAGE_TAG .
-    #- echo "$CI_JOB_TOKEN" | docker login -u gitlab-ci-token --password-stdin registry.gitlab.com
-    - echo "$DOCKER_AUTH_TOKEN" | docker login -u $DOCKERHUB_UNAME --password-stdin registry.gitlab.com
-    - docker pull registry.gitlab.com/ksivaiah/userverse-project/userversetable:latest
-    - docker push $IMAGE_TAG
+    - echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_UNAME" --password-stdin
+    - docker build -t $VERSIONED_TAG -t $LATEST_TAG .
+    - docker push $VERSIONED_TAG
+    - docker push $LATEST_TAG
   tags:
     - ec2
     - server
@@ -28,8 +28,8 @@ deploy:
   script:
     - docker stop $CONTAINER_NAME || true
     - docker rm $CONTAINER_NAME || true
-    - docker pull $IMAGE_TAG
-    - docker run -d --name $CONTAINER_NAME -p 8080:3002 $IMAGE_TAG
+    - docker pull $LATEST_TAG
+    - docker run -d --name $CONTAINER_NAME -p 8080:3002 $LATEST_TAG
   tags:
     - ec2
     - server
