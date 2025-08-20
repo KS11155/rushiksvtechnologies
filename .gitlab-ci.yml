@@ -15,7 +15,7 @@ variables:
 build:
   stage: build
   script:
-    - pass show docker-credential-helpers/dockerhub | docker login -u "$DOCKERHUB_UNAME" --password-stdin
+    #- pass show docker-credential-helpers/dockerhub | docker login -u "$DOCKERHUB_UNAME" --password-stdin
     - docker build -t $VERSIONED_TAG -t $LATEST_TAG .
     - docker push $VERSIONED_TAG
     - docker push $LATEST_TAG
