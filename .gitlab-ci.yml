@@ -1,6 +1,7 @@
 stages:
   - build
   - deploy
+  - cleanup
 
 variables:
   IMAGE_NAME: userversetable
@@ -14,7 +15,7 @@ variables:
 build:
   stage: build
   script:
-    - echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_UNAME" --password-stdin
+    - pass show docker-credential-helpers/dockerhub | docker login -u "$DOCKERHUB_UNAME" --password-stdin
     - docker build -t $VERSIONED_TAG -t $LATEST_TAG .
     - docker push $VERSIONED_TAG
     - docker push $LATEST_TAG
@@ -33,3 +34,14 @@ deploy:
   tags:
     - ec2
     - server
+
+# 🧼 Cleanup (Optional but Recommended)
+cleanup:
+  stage: cleanup
+  script:
+    - docker image prune -f
+    - docker container prune -f
+  tags:
+    - ec2
+    - server
+  when: always
