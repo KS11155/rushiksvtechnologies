@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # UserVerse-project
+=======
+# omsairam-apartments
+>>>>>>> df8331a763dcb652e777ba84b457df8bd0a55bd8
 
 
 
@@ -15,14 +19,22 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
+<<<<<<< HEAD
 git remote add origin https://gitlab.com/ksivaiah/userverse-project.git
+=======
+git remote add origin https://gitlab.com/ksivaiah/omsairam-apartments.git
+>>>>>>> df8331a763dcb652e777ba84b457df8bd0a55bd8
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
+<<<<<<< HEAD
 - [ ] [Set up project integrations](https://gitlab.com/ksivaiah/userverse-project/-/settings/integrations)
+=======
+- [ ] [Set up project integrations](https://gitlab.com/ksivaiah/omsairam-apartments/-/settings/integrations)
+>>>>>>> df8331a763dcb652e777ba84b457df8bd0a55bd8
 
 ## Collaborate with your team
 
