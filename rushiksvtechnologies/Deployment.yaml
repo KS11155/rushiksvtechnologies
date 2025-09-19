@@ -1,6 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  namespace: reshiksvtech
   name: node-app
   labels:
     app: node-app
@@ -16,7 +17,7 @@ spec:
     spec:
       containers:
       - name: node-app
-        image: your-dockerhub-username/node-app:latest  # Replace with your actual image
+        image: kshiva091272133/node-app:latest  # Replace with your actual image
         ports:
         - containerPort: 3000
         resources:
